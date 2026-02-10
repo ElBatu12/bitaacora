@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitácora de Instalación - SQL Server 2022</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header h2 {
+            font-size: 1.5em;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 5px solid #2a5298;
+            padding: 20px;
+            margin: 30px;
+            border-radius: 5px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .info-table td {
+            padding: 10px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .info-table td:first-child {
+            font-weight: bold;
+            color: #2a5298;
+            width: 200px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #2a5298;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2a5298;
+            font-size: 1.8em;
+        }
+
+        h3 {
+            color: #495057;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        h4 {
+            color: #6c757d;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .screenshot-box {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .screenshot-box h4 {
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+
+        .screenshot-box p {
+            color: #adb5bd;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .screenshot-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-top: 10px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 5px solid;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .table th {
+            background: #2a5298;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .badge-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .code-block {
+            background: #f4f4f4;
+            border-left: 4px solid #2a5298;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 3px solid #2a5298;
+            margin-top: 40px;
+        }
+
+        .signature {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #dee2e6;
+        }
+
+        .icon {
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .screenshot-box {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📊 BITÁCORA DE INSTALACIÓN</h1>
+            <h2>SQL Server 2022 - Express Edition</h2>
+        </div>
+
+        <!-- INFORMACIÓN DEL PROYECTO -->
+        <div class="info-box">
+            <h3>📋 INFORMACIÓN DEL PROYECTO</h3>
+            <table class="info-table">
+                <tr>
+                    <td>Responsable:</td>
+                    <td>Alex Chavarriaga</td>
+                </tr>
+                <tr>
+                    <td>Fecha de Instalación:</td>
+                    <td>9 de febrero de 2026</td>
+                </tr>
+                <tr>
+                    <td>Sistema Operativo:</td>
+                    <td>Windows (DESKTOP-CRT78M1)</td>
+                </tr>
+                <tr>
+                    <td>Versión SQL Server:</td>
+                    <td>SQL Server 2022</td>
+                </tr>
+                <tr>
+                    <td>Nombre de Instancia:</td>
+                    <td><strong>AlexChavarriaga</strong></td>
+                </tr>
+                <tr>
+                    <td>Propósito:</td>
+                    <td>Ambiente de desarrollo y aprendizaje académico</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="content">
+
+            <h2>1. 📝 RESUMEN EJECUTIVO</h2>
+            
+            <div class="alert alert-info">
+                <strong>Objetivo:</strong> Instalación de SQL Server 2022 Express para entorno de desarrollo académico y aprendizaje de bases de datos relacionales.
+            </div>
+
+            <div class="alert alert-success">
+                <strong>Resultado:</strong> Instalación exitosa con configuración personalizada para ambiente de estudiante.
+            </div>
+
+            <h2>2. 🔧 PROCESO DE INSTALACIÓN PASO A PASO</h2>
+
+            <h3>2.1. Reglas de Instalación (Install Rules)</h3>
+            
+            <p>En esta etapa, el instalador verificó los requisitos del sistema para SQL Server 2022.</p>
+
+            <div class="screenshot-box">
+                <h4>📸 Captura de Pantalla: Install Rules - Advertencia de Firewall</h4>
+                <p>[ Inserta aquí la captura de pantalla de la advertencia de Windows Firewall ]</p>
+                <img src="pantallazos/pantallazo8.jpg" alt="Install Rules" style="max-width:100%; height:auto;">
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>⚠️ Advertencia encontrada:</strong> "Windows Firewall" generó una advertencia
+                <ul style="margin-top: 10px;">
+                    <li><strong>Descripción:</strong> El Firewall de Windows está habilitado. Se requiere asegurar que los puertos apropiados estén abiertos para permitir acceso remoto.</li>
+                    <li><strong>Puertos relevantes:</strong> 
+                        <span class="badge badge-info">Puerto 1433 (TCP)</span> 
+                        <span class="badge badge-info">Puerto 1434 (UDP)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="alert alert-success">
+                <strong>✅ Solución aplicada:</strong> Se continuó con la instalación. La advertencia es informativa y no bloquea el proceso. El firewall puede configurarse posteriormente si se requiere acceso remoto.
+            </div>
+
+            <h3>2.2. Tipo de Instalación (Installation Type)</h3>
+
+            <div class="screenshot-box">
+                <h4>📸 Captura de Pantalla: Installation Type</h4>
+                <p>[ Inserta aquí la captura de pantalla de Installation Type ]</p>
+                <img src="pantallazos/pantallazo7.jpg" alt="Install Rules" style="max-width:100%; height:auto;">
+            </div>
+
+            <ul>
+                <li><strong>Opción seleccionada:</strong> <span class="badge badge-success">Perform a new installation of SQL Server 2022</span></li>
+                <li><strong>Justificación:</strong> Se requería una instancia nueva e independiente para el ambiente de aprendizaje. El sistema ya contaba con dos instancias previas (SQLEXPRESS y SQLEXPRESS01).</li>
+            </ul>
+
+            <h3>2.3. Azure Extension for SQL Server</h3>
+
+            <div class="screenshot-box">
+                <h4>📸 Captura de Pantalla: Azure Extension</h4>
+                <p>[ Inserta aquí la captura de pantalla de Azure Extension ]</p>
+                <img src="pantallazos/pantallazo6.jpg" alt="Install Rules" style="max-width:100%; height:auto;">
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Decisión tomada:</strong> <span class="badge badge-danger">NO instalar Azure Extension</span>
+            </div>
+
+            <h4>Razones:</h4>
+            <ul>
+                <li>No es necesaria para desarrollo local y aprendizaje</li>
+                <li>Requiere cuenta de Azure y configuraciones adicionales de nube</li>
+                <li>Agrega complejidad innecesaria para ambiente académico</li>
+                <li>Es independiente del uso de GitHub para control de versiones</li>
+            </ul>
+
+            <h3>2.4. Selección de Características (Feature Selection)</h3>
+
+            <div class="screenshot-box">
+                <h4>📸 Captura de Pantalla: Feature Selection</h4>
+                <p>[ Inserta aquí la captura de pantalla de Feature Selection ]</p>
+                <img src="pantallazos/pantallazo5.jpg" alt="Install Rules" style="max-width:100%; height:auto;">
+            </div>
+
+            <h4>Características instaladas:</h4>
+            <ul>
+                <li><span class="badge badge-success">✅ Database Engine Services</span> - Motor de base de datos (ESENCIAL)</li>
+            </ul>
+
+            <h4>Características omitidas:</h4>
+            <ul>
+                <li><span class="badge badge-danger">❌ SQL Server Replication</span> - No necesaria para aprendizaje básico</li>
+                <li><span class="badge badge-danger">❌ Management Tools</span> - Se puede instalar SSMS por separado</li>
+            </ul>
+
+            <h3>2.5. Configuración de Instancia (Instance Configuration)</h3>
+
+            <div class="screenshot-box">
+                <h4>📸 Captura de Pantalla: Instance Configuration</h4>
+                <p>[ Inserta aquí la captura de pantalla de Instance Configuration ]</p>
+                <img src="pantallazos/pantallazo4.jpg" alt="Install Rules" style="max-width:100%; height:auto;">
+            </div>
+
+            <table class="table">
+                <tr>
+                    <th>Parámetro</th>
+                    <th>Valor</th>
+                </tr>
+                <tr>
+                    <td>Tipo de instancia</td>
+                    <td>Named Instance (Instancia con nombre)</td>
+                </tr>
+                <tr>
+                    <td>Nombre asignado</td>
+                    <td><strong>AlexChavarriaga</strong></td>
+                </tr>
+                <tr>
+                    <td>Instance ID</td>
+                    <td><strong>AlexChavarriaga</strong></td>
+                </tr>
+            </table>
+
+            <div class="alert alert-warning">
+                <strong>⚠️ Consideración técnica:</strong> Inicialmente, el Instance ID mostraba un GUID (<code>00000000-0000-0000-0000-000000000000</code>). Se corrigió manualmente para que coincidiera con el nombre de la instancia, facilitando la identificación y administración posterior.
+            </div>
+
+            <h3>2.6. Configuración del Servidor (Server Configuration)</h3>
+
+            <div class="screenshot-box">
+                <h4>📸 Captura de Pantalla: Server Configuration</h4>
+                <p>[ Inserta aquí la captura de pantalla de Server Configuration ]</p>
+                <img src="pantallazos/pantallazo3.jpg" alt="Install Rules" style="max-width:100%; height:auto;">
+            </div>
+
+            <h4>Configuración de servicios:</h4>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Servicio</th>
+                        <th>Cuenta</th>
+                        <th>Tipo de Inicio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SQL Server Database Engine</td>
+                        <td>NT Service\MSSQL$ALE...</td>
+                        <td><span class="badge badge-success">Automatic</span></td>
+                    </tr>
+                    <tr>
+                        <td>SQL Server Browser</td>
+                        <td>NT AUTHORITY\LOCAL...</td>
+                        <td><span class="badge badge-warning">Disabled</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert alert-success">
+                <strong>Grant Perform Volume Maintenance Tasks:</strong> <span class="badge badge-success">HABILITADO</span>
+                <ul style="margin-top: 10px;">
+                    <li><strong>Propósito:</strong> Mejora el rendimiento al crear o expandir bases de datos, evitando la inicialización completa de archivos.</li>
+                    <li><strong>Consideración de seguridad:</strong> En ambiente de producción con datos sensibles, evaluar riesgo de exposición de contenido eliminado del disco.</li>
+                </ul>
+            </div>
+
+            <h3>2.7. Configuración del Motor de Base de Datos (Database Engine Configuration)</h3>
+
+            <div class="alert alert-danger">
+                <strong>⚠️ Esta es la configuración MÁS CRÍTICA de toda la instalación.</strong>
+            </div>
+
+            <div class="screenshot-box">
+                <h4>📸 Captura de Pantalla: Database Engine Configuration</h4>
+                <p>[ Inserta aquí la captura de pantalla de Database Engine Configuration ]</p>
+                <img src="pantallazos/pantallazo2.jpg" alt="Install Rules" style="max-width:100%; height:auto;">
+                <img src="pantallazos/pantallazo.jpg" alt="Install Rules" style="max-width:100%; height:auto;">
+            </div>
+
+            <h4>Configuraciones aplicadas:</h4>
+            <table class="table">
+                <tr>
+                    <th>Parámetro</th>
+                    <th>Configuración</th>
+                </tr>
+                <tr>
+                    <td>Modo de Autenticación</td>
+                    <td><span class="badge badge-success">Mixed Mode</span> (SQL Server + Windows)</td>
+                </tr>
+                <tr>
+                    <td>Usuario "sa"</td>
+                    <td>Contraseña configurada (con política de complejidad)</td>
+                </tr>
+                <tr>
+                    <td>Administrador Windows</td>
+                    <td>DESKTOP-CRT78M1\Alex</td>
+                </tr>
+                <tr>
+                    <td>Otras pestañas</td>
+                    <td>Valores predeterminados (Data Directories, TempDB, Memory, etc.)</td>
+                </tr>
+            </table>
+
+            <div class="alert alert-info">
+                <strong>Justificación del Mixed Mode:</strong> Permite flexibilidad para usar tanto autenticación de Windows como el usuario "sa" de SQL Server. Recomendado para entornos de desarrollo y aprendizaje.
+            </div>
+
+            <h2>3. ⚙️ CONSIDERACIONES TÉCNICAS IMPORTANTES</h2>
+
+            <h3>3.1. Seguridad</h3>
+            <ul>
+                <li><span class="badge badge-success">✅</span> Modo de autenticación mixta habilitado: Asegurar contraseña fuerte para usuario "sa"</li>
+                <li><span class="badge badge-success">✅</span> Firewall de Windows: Configurar reglas de entrada si se requiere acceso remoto</li>
+                <li><span class="badge badge-success">✅</span> Usuario administrador de Windows agregado con privilegios completos</li>
+            </ul>
+
+            <h3>3.2. Nomenclatura</h3>
+            <ul>
+                <li><span class="badge badge-success">✅</span> Nombre de instancia personalizado (AlexChavarriaga) facilita identificación</li>
+                <li><span class="badge badge-success">✅</span> Instance ID coincide con nombre de instancia para consistencia</li>
+                <li><span class="badge badge-success">✅</span> Ruta de instalación: <code class="code-block">C:\Program Files\Microsoft SQL Server\MSSQL16.AlexChavarriaga</code></li>
+            </ul>
+
+            <h3>3.3. Rendimiento</h3>
+            <ul>
+                <li><span class="badge badge-success">✅</span> Grant Perform Volume Maintenance Tasks habilitado para mejor rendimiento</li>
+                <li><span class="badge badge-success">✅</span> SQL Server Database Engine configurado para inicio automático</li>
+                <li><span class="badge badge-success">✅</span> Configuraciones de memoria y TempDB en valores predeterminados (ajustables posteriormente)</li>
+            </ul>
+
+            <h3>3.4. Compatibilidad con GitHub</h3>
+            <ul>
+                <li><span class="badge badge-success">✅</span> SQL Server es independiente de GitHub - no hay conflictos</li>
+                <li><span class="badge badge-success">✅</span> Scripts SQL (.sql) y archivos de proyecto se pueden versionar con Git normalmente</li>
+                <li><span class="badge badge-success">✅</span> Azure Extension NO es necesaria para usar control de versiones</li>
+            </ul>
+
+            <h2>4. 💡 LECCIONES APRENDIDAS Y PUNTOS CLAVE</h2>
+
+            <h3>4.1. Durante la Instalación</h3>
+            <ul>
+                <li>Las advertencias del Firewall son informativas, no bloquean la instalación</li>
+                <li>Azure Extension es opcional y no necesaria para desarrollo local</li>
+                <li>El Instance ID debe coincidir con el nombre de instancia para evitar confusiones</li>
+                <li>Mixed Mode es más flexible para aprendizaje que Windows Authentication únicamente</li>
+            </ul>
+
+            <h3>4.2. Buenas Prácticas Aplicadas</h3>
+            <ul>
+                <li><span class="badge badge-success">✅</span> Nomenclatura clara y descriptiva para la instancia</li>
+                <li><span class="badge badge-success">✅</span> Documentación del proceso de instalación en tiempo real</li>
+                <li><span class="badge badge-success">✅</span> Configuración de privilegios de rendimiento desde la instalación</li>
+                <li><span class="badge badge-success">✅</span> Usuario de Windows agregado como administrador para facilitar acceso</li>
+            </ul>
+
+            <h3>4.3. Aspectos a Tener en Cuenta Post-Instalación</h3>
+            <ol>
+                <li>Instalar SQL Server Management Studio (SSMS) para interfaz gráfica</li>
+                <li>Configurar Firewall de Windows si se requiere acceso desde otros equipos</li>
+                <li>Habilitar SQL Server Browser si se necesita conectar sin especificar puerto</li>
+                <li>Crear backups periódicos de bases de datos de práctica</li>
+                <li>Documentar credenciales de acceso (especialmente contraseña de "sa")</li>
+            </ol>
+
+            <h2>5. 🔌 INFORMACIÓN DE CONEXIÓN</h2>
+
+            <p>Para conectarse a la instancia instalada:</p>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nombre del Servidor</td>
+                        <td><code>DESKTOP-CRT78M1\AlexChavarriaga</code></td>
+                    </tr>
+                    <tr>
+                        <td>Nombre de Instancia</td>
+                        <td><code>AlexChavarriaga</code></td>
+                    </tr>
+                    <tr>
+                        <td>Autenticación Windows</td>
+                        <td><code>DESKTOP-CRT78M1\Alex</code></td>
+                    </tr>
+                    <tr>
+                        <td>Autenticación SQL Server</td>
+                        <td>Usuario: <code>sa</code> | Contraseña: <span class="highlight">[Configurada]</span></td>
+                    </tr>
+                    <tr>
+                        <td>Puerto predeterminado</td>
+                        <td><code>1433 (TCP)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>6. 🚀 PRÓXIMOS PASOS RECOMENDADOS</h2>
+
+            <ol>
+                <li>Descargar e instalar SQL Server Management Studio (SSMS) desde el sitio oficial de Microsoft</li>
+                <li>Verificar la conexión a la instancia usando tanto autenticación de Windows como SQL Server</li>
+                <li>Crear una base de datos de prueba para validar funcionalidad</li>
+                <li>Configurar GitHub repository para almacenar scripts SQL del proyecto</li>
+                <li>Estudiar conceptos fundamentales: tablas, relaciones, normalización, consultas SQL</li>
+                <li>Documentar el esquema de base de datos conforme se desarrolle el proyecto</li>
+            </ol>
+
+            <h2>7. 📚 REFERENCIAS Y RECURSOS ÚTILES</h2>
+
+            <h3>7.1. Documentación Oficial</h3>
+            <ul>
+                <li>Microsoft SQL Server Documentation: <a href="https://docs.microsoft.com/sql/" target="_blank">https://docs.microsoft.com/sql/</a></li>
+                <li>SQL Server Management Studio (SSMS): <a href="https://docs.microsoft.com/sql/ssms/" target="_blank">https://docs.microsoft.com/sql/ssms/</a></li>
+                <li>Transact-SQL Reference: <a href="https://docs.microsoft.com/sql/t-sql/" target="_blank">https://docs.microsoft.com/sql/t-sql/</a></li>
+            </ul>
+
+            <h3>7.2. Herramientas Complementarias</h3>
+            <ul>
+                <li><strong>SQL Server Management Studio (SSMS)</strong> - Interfaz gráfica oficial</li>
+                <li><strong>Azure Data Studio</strong> - Herramienta multiplataforma moderna</li>
+                <li><strong>Visual Studio Code</strong> con extensión SQL Server</li>
+            </ul>
+
+            <h3>7.3. Control de Versiones</h3>
+            <ul>
+                <li>Git para versionamiento de scripts SQL</li>
+                <li>GitHub para repositorio remoto y colaboración</li>
+                <li>Convención de nombres para scripts: <code>YYYYMMDD_descripcion.sql</code></li>
+            </ul>
+
+            <h2>8. ✅ CONCLUSIONES</h2>
+
+            <p>La instalación de SQL Server 2022 se completó exitosamente siguiendo las mejores prácticas para un entorno de desarrollo académico. Se priorizó la flexibilidad y facilidad de uso mediante la configuración de Mixed Mode authentication, permitiendo tanto autenticación de Windows como SQL Server.</p>
+
+            <p>Las decisiones tomadas durante la instalación reflejan un equilibrio entre seguridad, rendimiento y simplicidad apropiado para un ambiente de aprendizaje. La configuración personalizada con el nombre de instancia "AlexChavarriaga" facilita la identificación y gestión del servidor.</p>
+
+            <p>La instalación proporciona una base sólida para el aprendizaje de conceptos de bases de datos relacionales, diseño de esquemas, consultas SQL y gestión de datos. El sistema está listo para soportar proyectos académicos y desarrollo de habilidades en administración de bases de datos.</p>
+
+        </div>
+
+        <div class="footer">
+            <div class="signature">
+                <p><strong>_______________________________________</strong></p>
+                <p><strong>Alex Chavarriaga</strong></p>
+                <p>Estudiante - Instalador</p>
+                <p>Fecha: 9 de febrero de 2026</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
